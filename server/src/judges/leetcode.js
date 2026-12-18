@@ -172,6 +172,17 @@ async function fetchProfile(username) {
   });
 }
 
+async function fetchContests() {
+  const res = await request('https://leetcode.com/graphql', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Referer: 'https://leetcode.com/contest/' },
+    body: JSON.stringify({ query: '{ upcomingContests { title titleSlug startTime duration } }' }),
+  });
+  const list = res.ok ? res.json().data?.upcomingContests : null;
+  if (!list) throw new JudgeError(`LeetCode no devolvió sus contests (HTTP ${res.status}).`);
+  return list.map((c) => ({ id: c.titleSlug, name: c.title, url: `https://leetcode.com/contest/${c.titleSlug}/`, start: c.startTime, end: c.startTime + c.duration }));
+}
+
 export default {
   id: 'leetcode',
   name: 'LeetCode',
@@ -179,4 +190,5 @@ export default {
   handleLabel: 'Usuario',
   handlePlaceholder: 'lee215',
   fetchProfile,
+  fetchContests,
 };

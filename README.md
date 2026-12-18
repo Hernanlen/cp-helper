@@ -23,6 +23,18 @@ La pestaña **Resumen** combina todos los jueces: total de resueltos, temas unif
 `dp` de Codeforces + `Dynamic Programming` de LeetCode + la sección de CSES), temas débiles en común,
 fallos totales por veredicto, actividad y una lista única de todos tus problemas.
 
+La pestaña **Contests** muestra un calendario mensual y una lista con los próximos concursos, en la hora
+de tu navegador y con cuenta regresiva. Arriba eliges qué jueces se tienen en cuenta; la elección se
+guarda en tu navegador y vale también para la tarjeta "Próximos contests" del Resumen. No hace falta
+haber conectado ningún juez. Detalles por juez:
+
+- VJudge y Kattis vienen apagados: sus contests los crean los usuarios. De VJudge se muestran los
+  programados, sin contraseña y de hasta una semana.
+- LeetCode solo anuncia los dos siguientes. HackerRank casi no organiza concursos públicos.
+- JV UMSA marca como "Privado" los que son solo para un curso o grupo.
+- CSES no publica fechas, así que no aparece en el calendario.
+- Se muestran los contests que empiezan dentro de los próximos 120 días.
+
 ## Cómo usarlo
 
 Requisitos: Node.js 22 o más nuevo.
@@ -113,28 +125,32 @@ Ningún juez publica lo mismo. La página avisa en cada vista qué falta y por q
 server/                 API en Node + Express
   src/index.js          servidor local: la API + el frontend compilado
   src/app.js            rutas: GET /api/judges, GET /api/profile/:juez/:usuario[?refresh=1],
-                        GET /api/catalog/:juez (catálogo completo: Codeforces, AtCoder, CSES y JV UMSA)
+                        GET /api/catalog/:juez (catálogo completo: Codeforces, AtCoder, CSES y JV UMSA),
+                        GET /api/contests/:juez[?refresh=1] (contests en curso y próximos)
   src/judges/*.js       un conector por juez; todos devuelven la misma forma (judges/base.js)
   src/lib/analysis.js   resueltos, intentos, veredictos, temas y temas débiles
+  src/lib/contests.js   lectura de contests de cada juez y filtro de los vigentes
   src/lib/topics.js     taxonomía común de temas entre jueces
   src/lib/http.js       peticiones con límite por host (Codeforces 1 cada 2 s, AtCoder Problems 1/s)
-  src/lib/cache.js      caché: perfiles 10 min en memoria; problemsets 1 día en server/.cache
+  src/lib/cache.js      caché: perfiles 10 min y contests 20 min en memoria; problemsets 1 día en server/.cache
 api/index.js            función de Vercel (reexporta server/src/app.js)
 client/                 React + Vite (tema Dark Neon morado)
-  src/views/            Inicio, Resumen y vista por juez (con el pedido de nickname)
+  src/views/            Inicio, Resumen, Contests y vista por juez (con el pedido de nickname)
+  src/contests.js       jueces elegidos para el calendario, colores y formato de fechas
   src/judgeInfo.js      textos por juez: qué pedir y qué datos publica
   src/components/       gráficos SVG propios, tablas y tarjetas
 ```
 
 Para agregar otro juez: crea `server/src/judges/<juez>.js` que exporte `{ id, name, site,
 handleLabel, handlePlaceholder, fetchProfile }`, haz que `fetchProfile` devuelva `buildResult(...)`
-y regístralo en `server/src/judges/index.js`. El frontend lo muestra sin cambios.
+y regístralo en `server/src/judges/index.js`. El frontend lo muestra sin cambios. Si además exporta
+`fetchContests` (lista de `{ id, name, url, start, end, note }`), aparece en el calendario.
 
 ## Notas
 
 - El servidor es necesario porque casi ningún juez permite que el navegador consulte sus datos
   directamente (CORS); además centraliza los límites de peticiones y la caché.
-- CodeChef, Kattis y CSES se leen del HTML de sus páginas: si cambian su diseño, el conector
+- CodeChef, Kattis, CSES y los contests de AtCoder, Kattis y JV UMSA se leen del HTML de sus páginas: si cambian su diseño, el conector
   correspondiente puede necesitar ajustes.
 - La primera carga de un usuario con muchos envíos tarda unos segundos (Codeforces exige 2 s entre
   llamadas y AtCoder Problems pagina de a 500 envíos). Después se sirve desde la caché.

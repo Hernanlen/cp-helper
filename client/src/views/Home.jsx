@@ -13,6 +13,7 @@ const FEATURES = [
   { title: 'Qué repasar', text: 'Temas débiles detectados con tu tasa de fallos, los problemas sin resolver y lo poco que practicaste cada tema.' },
   { title: 'Para practicar', text: 'Problemas que no intentaste, elegidos según tus temas débiles y cerca de tu nivel.' },
   { title: 'Rating y actividad', text: 'Evolución del rating concurso a concurso y un calendario con tus envíos por día.' },
+  { title: 'Calendario de contests', text: 'Los próximos concursos de los jueces en tu hora local. Tú eliges qué jueces aparecen y cuáles no.' },
   { title: 'Resumen unificado', text: 'Junta todos tus jueces: los temas se unifican (dp de Codeforces = Dynamic Programming de LeetCode).' },
 ];
 

@@ -5,6 +5,7 @@ import { request, JudgeError, userNotFound } from '../lib/http.js';
 import { withCanonical } from '../lib/analysis.js';
 import { problemset } from './codeforces.js';
 import { buildResult } from './base.js';
+import { parseVjudge } from '../lib/contests.js';
 
 const SITE = 'https://vjudge.net';
 const CF_OJS = new Set(['CodeForces', 'Gym']);
@@ -103,6 +104,15 @@ async function fetchProfile(handle) {
   });
 }
 
+async function fetchContests() {
+  // running=1: programados. Los que están en curso son casi todos listas de práctica de meses.
+  const query = new URLSearchParams({ draw: 1, start: 0, length: 100, sortDir: 'asc', sortCol: 3, category: 'public', running: 1, title: '', owner: '' });
+  const res = await request(`${SITE}/contest/data?${query}`, { headers: { Accept: 'application/json' } });
+  const rows = res.ok ? res.json().data : null;
+  if (!rows) throw new JudgeError(`VJudge no devolvió sus contests (HTTP ${res.status}).`);
+  return parseVjudge(rows);
+}
+
 export default {
   id: 'vjudge',
   name: 'VJudge',
@@ -110,4 +120,5 @@ export default {
   handleLabel: 'Usuario',
   handlePlaceholder: 'usuario',
   fetchProfile,
+  fetchContests,
 };

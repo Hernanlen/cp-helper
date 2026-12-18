@@ -5,7 +5,11 @@ import { TooltipProvider } from './components/Tooltip.jsx';
 import { Notice } from './components/ui.jsx';
 import { Home } from './views/Home.jsx';
 import { Overview } from './views/Overview.jsx';
+import { Contests } from './views/Contests.jsx';
 import { JudgeView } from './views/JudgeView.jsx';
+import { useContests } from './contests.js';
+
+const NO_JUDGES = [];
 
 export default function App() {
   const [meta, setMeta] = useState(null);
@@ -16,6 +20,7 @@ export default function App() {
   // judgeId -> { handle, status: 'loading' | 'ok' | 'error', data, error }
   const [results, setResults] = useState({});
   const requested = useRef({});
+  const contests = useContests(meta?.judges ?? NO_JUDGES, route === 'contests' || route === 'overview');
 
   useEffect(() => {
     getMeta().then(setMeta).catch((e) => setMetaError(e.message));
@@ -78,7 +83,7 @@ export default function App() {
   if (!meta) return <div className="main muted">Cargando…</div>;
 
   const judge = meta.judges.find((j) => j.id === route);
-  const view = route === 'overview' ? 'overview' : judge ? 'judge' : 'home';
+  const view = route === 'overview' || route === 'contests' ? route : judge ? 'judge' : 'home';
   const connected = meta.judges.filter((j) => handles[j.id]).length;
 
   return (
@@ -101,6 +106,13 @@ export default function App() {
             <span className="nav-text">
               <span className="nav-name">Resumen</span>
               <span className="nav-handle">{connected ? `${connected} ${connected === 1 ? 'juez conectado' : 'jueces conectados'}` : 'sin jueces aún'}</span>
+            </span>
+          </button>
+          <button type="button" className={`nav-item ${view === 'contests' ? 'active' : ''}`} onClick={() => navigate('contests')} aria-current={view === 'contests' ? 'page' : undefined}>
+            <span className="nav-icon" aria-hidden="true">◷</span>
+            <span className="nav-text">
+              <span className="nav-name">Contests</span>
+              <span className="nav-handle">calendario de próximos</span>
             </span>
           </button>
           <div className="nav-section">Jueces</div>
@@ -130,7 +142,8 @@ export default function App() {
 
         <main className="main">
           {view === 'home' && <Home meta={meta} handles={handles} results={results} onNavigate={navigate} />}
-          {view === 'overview' && <Overview meta={meta} results={results} handles={handles} onNavigate={navigate} onRefreshAll={refreshAll} />}
+          {view === 'overview' && <Overview meta={meta} results={results} handles={handles} onNavigate={navigate} onRefreshAll={refreshAll} contests={contests} />}
+          {view === 'contests' && <Contests state={contests} />}
           {view === 'judge' && (
             <JudgeView
               key={judge.id}

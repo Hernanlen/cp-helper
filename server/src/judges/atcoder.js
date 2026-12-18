@@ -6,6 +6,7 @@ import { request, getJson, JudgeError, userNotFound } from '../lib/http.js';
 import { cached, DAY } from '../lib/cache.js';
 import { analyzeSubmissions, weakTopicsFromSubmissions, difficultyBands, slimProblem } from '../lib/analysis.js';
 import { buildResult } from './base.js';
+import { parseAtcoder } from '../lib/contests.js';
 
 const KENKOOOO = 'https://kenkoooo.com/atcoder';
 
@@ -219,6 +220,12 @@ async function fetchProfile(user) {
   });
 }
 
+async function fetchContests() {
+  const res = await request('https://atcoder.jp/contests/?lang=en');
+  if (!res.ok) throw new JudgeError(`AtCoder respondió HTTP ${res.status}.`);
+  return parseAtcoder(res.text);
+}
+
 export default {
   id: 'atcoder',
   name: 'AtCoder',
@@ -227,4 +234,5 @@ export default {
   handlePlaceholder: 'tourist',
   fetchProfile,
   fetchCatalog,
+  fetchContests,
 };

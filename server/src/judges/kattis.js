@@ -3,6 +3,7 @@
 import * as cheerio from 'cheerio';
 import { request, JudgeError, userNotFound } from '../lib/http.js';
 import { buildResult } from './base.js';
+import { parseKattis } from '../lib/contests.js';
 
 const SITE = 'https://open.kattis.com';
 
@@ -48,6 +49,12 @@ async function fetchProfile(handle) {
   });
 }
 
+async function fetchContests() {
+  const res = await request(`${SITE}/contests`);
+  if (!res.ok) throw new JudgeError(`Kattis respondió HTTP ${res.status}.`);
+  return parseKattis(res.text);
+}
+
 export default {
   id: 'kattis',
   name: 'Kattis',
@@ -55,4 +62,5 @@ export default {
   handleLabel: 'Usuario',
   handlePlaceholder: 'atli-fannar-franklin',
   fetchProfile,
+  fetchContests,
 };

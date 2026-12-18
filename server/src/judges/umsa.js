@@ -8,6 +8,7 @@ import { request, getJson, JudgeError, userNotFound } from '../lib/http.js';
 import { cached, MINUTE } from '../lib/cache.js';
 import { analyzeSubmissions, weakTopicsFromSubmissions, withCanonical, slimProblem } from '../lib/analysis.js';
 import { buildResult } from './base.js';
+import { parseUmsa } from '../lib/contests.js';
 
 const SITE = 'https://jv.umsa.bo/oj';
 const problemUrl = (id) => `${SITE}/problem.php?id=${id}`;
@@ -229,6 +230,12 @@ async function fetchProfile(rawUser) {
   });
 }
 
+async function fetchContests() {
+  const res = await request(`${SITE}/contest.php`);
+  if (!res.ok) throw new JudgeError(`JV UMSA respondió HTTP ${res.status}.`);
+  return parseUmsa(res.text);
+}
+
 export default {
   id: 'umsa',
   name: 'JV UMSA',
@@ -237,4 +244,5 @@ export default {
   handlePlaceholder: 'tu_usuario',
   fetchProfile,
   fetchCatalog,
+  fetchContests,
 };

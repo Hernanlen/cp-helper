@@ -15,6 +15,13 @@ export async function getProfile(judge, handle, refresh = false) {
   return body;
 }
 
+export async function getContests(judge, refresh = false) {
+  const res = await fetch(`/api/contests/${judge}${refresh ? '?refresh=1' : ''}`);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error ?? `Error HTTP ${res.status}`);
+  return body;
+}
+
 // El catálogo de un juez no depende del usuario: se pide una sola vez por sesión.
 const catalogs = new Map();
 

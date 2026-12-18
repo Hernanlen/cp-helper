@@ -209,6 +209,13 @@ async function fetchProfile(handle) {
   });
 }
 
+async function fetchContests() {
+  const list = await call('contest.list', { gym: 'false' });
+  return list
+    .filter((c) => c.phase !== 'FINISHED' && c.startTimeSeconds)
+    .map((c) => ({ id: c.id, name: c.name, url: `https://codeforces.com/contests/${c.id}`, start: c.startTimeSeconds, end: c.startTimeSeconds + c.durationSeconds }));
+}
+
 export default {
   id: 'codeforces',
   name: 'Codeforces',
@@ -217,4 +224,5 @@ export default {
   handlePlaceholder: 'tourist',
   fetchProfile,
   fetchCatalog,
+  fetchContests,
 };

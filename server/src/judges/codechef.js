@@ -149,6 +149,19 @@ async function fetchProfile(handle) {
   });
 }
 
+async function fetchContests() {
+  const res = await request(`${SITE}/api/list/contests/all?sort_by=START&sorting_order=asc&offset=0&mode=all`);
+  const data = res.ok ? res.json() : null;
+  if (data?.status !== 'success') throw new JudgeError(`CodeChef no devolvió sus contests (HTTP ${res.status}).`);
+  return [...data.present_contests, ...data.future_contests].map((c) => ({
+    id: c.contest_code,
+    name: c.contest_name,
+    url: `${SITE}/${c.contest_code}`,
+    start: Date.parse(c.contest_start_date_iso) / 1000,
+    end: Date.parse(c.contest_end_date_iso) / 1000,
+  }));
+}
+
 export default {
   id: 'codechef',
   name: 'CodeChef',
@@ -156,4 +169,5 @@ export default {
   handleLabel: 'Usuario',
   handlePlaceholder: 'gennady.korotkevich',
   fetchProfile,
+  fetchContests,
 };

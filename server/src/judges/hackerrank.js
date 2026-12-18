@@ -97,6 +97,14 @@ async function fetchProfile(handle) {
   });
 }
 
+async function fetchContests() {
+  // Pese al nombre, la lista también trae contests ya terminados: los descarta upcomingOnly().
+  const res = await request(`${SITE}/rest/contests/upcoming?limit=20`, { headers: { Accept: 'application/json' } });
+  const list = res.ok ? res.json().models : null;
+  if (!list) throw new JudgeError(`HackerRank no devolvió sus contests (HTTP ${res.status}).`);
+  return list.map((c) => ({ id: c.slug, name: c.name, url: `${SITE}/contests/${c.slug}`, start: c.epoch_starttime, end: c.epoch_endtime }));
+}
+
 export default {
   id: 'hackerrank',
   name: 'HackerRank',
@@ -104,4 +112,5 @@ export default {
   handleLabel: 'Usuario',
   handlePlaceholder: 'shashank21j',
   fetchProfile,
+  fetchContests,
 };

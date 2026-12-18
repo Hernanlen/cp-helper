@@ -5,6 +5,7 @@ import { Heatmap } from '../components/charts/Heatmap.jsx';
 import { ProblemTable } from '../components/ProblemTable.jsx';
 import { WeakTopics, Recommendations, failureBreakdown } from '../components/Insights.jsx';
 import { TipContent } from '../components/Tooltip.jsx';
+import { NextContests } from './Contests.jsx';
 import { num } from '../format.js';
 
 /** Combina los datos de todos los jueces cargados. */
@@ -87,7 +88,7 @@ function combine(judges, results) {
   };
 }
 
-export function Overview({ meta, results, handles, onNavigate, onRefreshAll }) {
+export function Overview({ meta, results, handles, onNavigate, onRefreshAll, contests }) {
   const configured = meta.judges.filter((j) => handles[j.id]);
   const c = useMemo(() => combine(meta.judges, results), [meta.judges, results]);
   const [tab, setTab] = useState('solved');
@@ -114,6 +115,7 @@ export function Overview({ meta, results, handles, onNavigate, onRefreshAll }) {
             </button>
           </div>
         </Card>
+        <NextContests state={contests} onNavigate={onNavigate} />
       </div>
     );
   }
@@ -149,6 +151,8 @@ export function Overview({ meta, results, handles, onNavigate, onRefreshAll }) {
         <StatTile label="Envíos registrados" value={num(c.totals.submissions)} />
         <StatTile label="Jueces conectados" value={`${num(c.loaded.length)}/${num(meta.judges.length)}`} />
       </div>
+
+      <NextContests state={contests} onNavigate={onNavigate} />
 
       <Card title="Tus cuentas" subtitle="Haz clic en un juez para ver el detalle">
         <div className="table-wrap">
