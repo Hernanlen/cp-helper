@@ -21,7 +21,8 @@ const VERDICTS = {
 };
 
 async function call(method, params, handle) {
-  const url = `${API}/${method}?${new URLSearchParams(params)}`;
+  // lang=en: sin él, la API responde en ruso según desde dónde se la consulte (pasa desde Vercel).
+  const url = `${API}/${method}?${new URLSearchParams({ ...params, lang: 'en' })}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     const res = await request(url);
     let body;

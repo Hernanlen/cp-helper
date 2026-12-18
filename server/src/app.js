@@ -45,7 +45,8 @@ app.get('/api/profile/:judge/:handle', async (req, res) => {
     res.json(data);
   } catch (err) {
     const status = err instanceof JudgeError ? err.status : 500;
-    console.error(`[${judge.id}] ${handle} -> ${status}: ${err.message}`);
+    // Un usuario inexistente o mal escrito (4xx) no es una falla del servidor.
+    (status >= 500 ? console.error : console.warn)(`[${judge.id}] ${handle} -> ${status}: ${err.message}`);
     if (!(err instanceof JudgeError)) console.error(err.stack);
     res.status(status).json({
       error: err instanceof JudgeError ? err.message : `Error interno al procesar ${judge.name}.`,
