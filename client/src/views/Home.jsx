@@ -119,7 +119,7 @@ export function Home({ meta, handles, results, onNavigate }) {
         <div className="feature">
           <h3>Cómo detecta tus temas débiles</h3>
           <p>
-            En jueces con envíos por tema (Codeforces, AtCoder) combina tu porcentaje de envíos fallidos (45 %), la
+            En jueces con envíos por tema (Codeforces, AtCoder, JV UMSA) combina tu porcentaje de envíos fallidos (45 %), la
             proporción de problemas sin resolver (35 %) y lo poco que practicaste ese tema frente a los demás (20 %).
             En jueces que solo dan conteos (LeetCode, CSES, HackerRank) usa el % completado o tu mediana por tema.
             Cada tema muestra el motivo, para que sepas por qué aparece.

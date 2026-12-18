@@ -1,7 +1,7 @@
 # CP Helper
 
 Panel de seguimiento de programación competitiva que junta en **una sola página** tu progreso en
-Codeforces, AtCoder, LeetCode, CodeChef, CSES, HackerRank, VJudge y Kattis. Pones tu usuario de
+Codeforces, AtCoder, LeetCode, CodeChef, CSES, HackerRank, VJudge, JV UMSA (Juez Virtual de la UMSA) y Kattis. Pones tu usuario de
 cada juez una vez y cambias de juez desde el menú lateral, sin abrir cada sitio por separado.
 
 Para cada juez muestra (cuando el juez lo publica):
@@ -9,7 +9,7 @@ Para cada juez muestra (cuando el juez lo publica):
 - Perfil, rating actual y máximo, y la **evolución del rating** concurso a concurso.
 - **Explorador de problemas** con filtros *Recomendados*, *No resueltos*, *Intentados sin resolver*,
   *Resueltos* y *Ambos*. Cada estado tiene su color: resuelto en verde, intentado en ámbar, recomendado
-  en morado. En **Codeforces, AtCoder y CSES** se cruza tu perfil con el catálogo completo del juez, así
+  en morado. En **Codeforces, AtCoder, CSES y JV UMSA** se cruza tu perfil con el catálogo completo del juez, así
   que "No resueltos" incluye también los problemas que nunca intentaste (ordenados por cercanía a tu
   nivel). En los demás jueces el explorador usa solo los problemas que publica tu perfil. Tiene
   buscador, filtro por tema, rango de dificultad y varios órdenes.
@@ -76,6 +76,7 @@ Ningún juez publica lo mismo. La página avisa en cada vista qué falta y por q
 | CSES | cses.fi | con cookie² | con cookie² | secciones del problemset | no | no existe |
 | HackerRank | REST de su sitio | sí | no | avance por dominio | no | no |
 | VJudge | endpoint público | todos, por juez de origen | todos | solo problemas de Codeforces³ | no | no |
+| JV UMSA | [jv.umsa.bo](https://jv.umsa.bo/oj/) (datos de su propia web) | todos los del problemario⁴ | todos | sí, con fallos por tema (pocos problemas etiquetados) | últimos 200 envíos | no |
 | Kattis | página de perfil | no (es privado) | no | no | no | puntaje y puesto |
 
 1. AtCoder no etiqueta problemas por tema; la dificultad es la estimada por AtCoder Problems.
@@ -86,6 +87,9 @@ Ningún juez publica lo mismo. La página avisa en cada vista qué falta y por q
    (lo ves en la URL de tu perfil: `cses.fi/user/12345`).
 3. Los problemas de Codeforces resueltos en VJudge se cruzan con el problemset de Codeforces para
    obtener sus temas y dificultad.
+4. El Juez Virtual de la UMSA ("Patito") publica su problemario con tus aceptados y fallos por
+   problema, pero no la dificultad. Su ranking cuenta también problemas de concursos, por eso el
+   total del ranking puede ser mayor que los resueltos del problemario.
 
 ## Cómo se detectan los temas débiles
 
@@ -104,7 +108,7 @@ Ningún juez publica lo mismo. La página avisa en cada vista qué falta y por q
 server/                 API en Node + Express
   src/index.js          servidor local: la API + el frontend compilado
   src/app.js            rutas: GET /api/judges, GET /api/profile/:juez/:usuario[?refresh=1],
-                        GET /api/catalog/:juez (catálogo completo, solo Codeforces, AtCoder y CSES)
+                        GET /api/catalog/:juez (catálogo completo: Codeforces, AtCoder, CSES y JV UMSA)
   src/judges/*.js       un conector por juez; todos devuelven la misma forma (judges/base.js)
   src/lib/analysis.js   resueltos, intentos, veredictos, temas y temas débiles
   src/lib/topics.js     taxonomía común de temas entre jueces

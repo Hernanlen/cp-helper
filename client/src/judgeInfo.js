@@ -45,6 +45,11 @@ export const JUDGE_INFO = {
     hint: 'Tu usuario de vjudge.net.',
     features: { solved: 'full', unsolved: 'full', tags: 'partial', verdicts: 'none', rating: 'none' },
   },
+  umsa: {
+    tagline: 'Juez Virtual de la UMSA: todo el problemario con tu estado, temas y tus últimos 200 envíos.',
+    hint: 'Tu usuario de jv.umsa.bo (el que aparece en el ranking).',
+    features: { solved: 'full', unsolved: 'full', tags: 'partial', verdicts: 'partial', rating: 'none' },
+  },
   kattis: {
     tagline: 'Solo puesto, puntaje, país y universidad: el resto es privado en Kattis.',
     hint: 'Tu usuario de open.kattis.com/users/…',

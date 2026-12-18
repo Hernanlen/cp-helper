@@ -100,7 +100,7 @@ export function Overview({ meta, results, handles, onNavigate, onRefreshAll }) {
         <div className="page-head">
           <div>
             <h1 className="page-title">Tu progreso en todos los jueces</h1>
-            <div className="page-sub">Codeforces, AtCoder, LeetCode, CodeChef, CSES, HackerRank, VJudge y Kattis en un solo lugar.</div>
+            <div className="page-sub">{meta.judges.map((j) => j.name).join(', ').replace(/, ([^,]*)$/, ' y $1')} en un solo lugar.</div>
           </div>
         </div>
         <Card>

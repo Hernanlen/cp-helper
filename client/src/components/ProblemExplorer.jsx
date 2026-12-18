@@ -19,7 +19,7 @@ const when = (p) => p.solvedAt ?? p.lastTime ?? 0;
 
 /**
  * Explorador de problemas de un juez.
- * Si el juez publica su catálogo completo (Codeforces, AtCoder, CSES) muestra todos sus problemas
+ * Si el juez publica su catálogo completo (Codeforces, AtCoder, CSES, JV UMSA) muestra todos sus problemas
  * marcados con tu estado; si no, trabaja con tus resueltos, intentados y las sugerencias.
  */
 export function ProblemExplorer({ judge, data, verdictLabels }) {
@@ -122,7 +122,7 @@ export function ProblemExplorer({ judge, data, verdictLabels }) {
       s.diffAsc = { label: 'Dificultad ↑', fn: (a, b) => (a.difficulty ?? Infinity) - (b.difficulty ?? Infinity) };
       s.diffDesc = { label: 'Dificultad ↓', fn: (a, b) => (b.difficulty ?? -Infinity) - (a.difficulty ?? -Infinity) };
     }
-    if (has.popular) s.popular = { label: 'Más resueltos por la comunidad', fn: (a, b) => (b.solvedCount ?? -1) - (a.solvedCount ?? -1) };
+    if (has.popular) s.popular = { label: catalog?.popularityLabel ? `Más ${catalog.popularityLabel.toLowerCase()}` : 'Más resueltos por la comunidad', fn: (a, b) => (b.solvedCount ?? -1) - (a.solvedCount ?? -1) };
     if (has.order) s.newest = { label: 'Concursos más nuevos', fn: (a, b) => (b.order ?? -1) - (a.order ?? -1) || a.seq - b.seq };
     if (has.attempts) s.attempts = { label: 'Más envíos', fn: (a, b) => (b.attempts ?? 0) - (a.attempts ?? 0) };
     if (catalog || !Object.keys(s).length) s.source = { label: 'Orden del juez', fn: (a, b) => a.seq - b.seq };
@@ -267,7 +267,11 @@ export function ProblemExplorer({ judge, data, verdictLabels }) {
                 <th>Problema</th>
                 {cols.tags && <th>Temas</th>}
                 {cols.difficulty && <th className="num">Dificultad</th>}
-                {cols.popular && <th className="num" title="Cuántas personas lo resolvieron en el juez">Lo resolvieron</th>}
+                {cols.popular && (
+                  <th className="num" title={catalog?.popularityTitle ?? 'Cuántas personas lo resolvieron en el juez'}>
+                    {catalog?.popularityLabel ?? 'Lo resolvieron'}
+                  </th>
+                )}
                 {cols.attempts && <th className="num">Tus envíos</th>}
                 {cols.dates && <th>Fecha</th>}
               </tr>
