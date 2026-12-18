@@ -1,0 +1,20 @@
+{
+  "name": "cp-helper",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Panel unificado de seguimiento para jueces de programación competitiva",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

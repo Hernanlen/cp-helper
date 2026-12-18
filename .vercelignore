@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+server/.env
+server/.cache
+node_modules
+client/dist
+*.log
