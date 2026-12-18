@@ -56,9 +56,14 @@ El proyecto ya viene preparado (`vercel.json`, `api/index.js`, `.vercelignore`):
 - En Vercel la caché en disco va a `/tmp` y la de memoria dura mientras la instancia siga viva: la
   primera consulta tras un rato sin uso puede tardar unos segundos más.
 
+El proyecto de Vercel está conectado al repositorio de GitHub: **cada `git push` a `main` se publica
+solo en producción**, y cada rama o pull request genera una vista previa con su propia URL.
+
+Para publicar a mano sin pasar por Git (por ejemplo, cambios sin commitear):
+
 ```bash
 npx vercel login          # una vez, abre el navegador para confirmar
-npx vercel deploy --prod  # publica (la primera vez crea el proyecto)
+npx vercel deploy --prod
 ```
 
 No pongas `CSES_PHPSESSID` en las variables de Vercel: cualquier visitante usaría tu sesión de CSES.
