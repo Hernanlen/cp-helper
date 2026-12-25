@@ -4,6 +4,16 @@ Panel de seguimiento de programación competitiva que junta en **una sola págin
 Codeforces, AtCoder, LeetCode, CodeChef, CSES, HackerRank, VJudge, JV UMSA (Juez Virtual de la UMSA) y Kattis. Pones tu usuario de
 cada juez una vez y cambias de juez desde el menú lateral, sin abrir cada sitio por separado.
 
+**Página en línea:** [cp-helper-kappa.vercel.app](https://cp-helper-kappa.vercel.app). No hace falta registrarse.
+
+![Página de inicio de CP Helper con la lista de jueces](docs/capturas/inicio.webp)
+
+| Contests | Análisis | Problemas recomendados |
+|---|---|---|
+| ![Calendario mensual y lista de próximos contests](docs/capturas/contests.webp) | ![Actividad diaria, veredictos y resueltos por dificultad](docs/capturas/analisis.webp) | ![Explorador de problemas con filtros y temas](docs/capturas/problemas.webp) |
+
+**Tecnología:** React 19 y Vite en el frontend, con gráficos SVG propios; Node.js y Express en la API; publicado en Vercel.
+
 Para cada juez muestra (cuando el juez lo publica):
 
 - Perfil, rating actual y máximo, y la **evolución del rating** concurso a concurso.
